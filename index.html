@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Notes — Less Watching. More Meaning.</title>
+  <style>
+    :root {
+      --bg: #08120e;
+      --card: rgba(15, 31, 25, 0.72);
+      --border: rgba(52, 211, 153, 0.18);
+      --accent: #34d399;
+      --text: #ecfdf5;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0d2b20 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      display: grid; place-items: center; color: #fff; font-size: 14px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669); color: #03150e;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05); color: var(--text);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .hero {
+      padding: 72px 0 48px; display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px; align-items: center;
+    }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid var(--border);
+      color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; max-width: 520px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .sub-note { font-size: 13px; color: var(--muted); }
+    .glass-panel {
+      background: var(--card); backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column;
+    }
+    .demo-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .demo-tab {
+      flex: 1; padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .demo-tab.active { background: rgba(52, 211, 153, 0.16); color: var(--accent); border-color: var(--border); }
+    .demo-body { font-size: 14px; color: #d1fae5; background: rgba(0,0,0,0.28); padding: 16px; border-radius: 14px; min-height: 190px; white-space: pre-wrap; }
+    .section { padding: 56px 0; }
+    .section-title { text-align: center; font-size: 30px; margin-bottom: 10px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-card h3 { font-size: 17px; margin: 12px 0 8px; }
+    .feature-card p { font-size: 14px; color: var(--muted); }
+    .price { font-size: 38px; font-weight: 800; margin: 10px 0 6px; }
+    .price span { font-size: 15px; font-weight: 400; color: var(--muted); }
+    .plan-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .plan-list { list-style: none; display: grid; gap: 10px; margin: 10px 0 26px; font-size: 14px; color: #cbd5e1; flex-grow: 1; }
+    .plan-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .step-num { color: var(--accent); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06); padding: 28px 0; margin-top: 40px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 860px) {
+      .hero, .grid-3, .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><div class="brand-dot">✦</div> AI Notes</div>
+      <div class="nav-actions">
+        <button id="langBtn" class="btn btn-ghost" type="button">RU / EN</button>
+        <a href="#install" class="btn btn-primary" data-i18n="nav_cta">Install Extension</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge" data-i18n="badge">Chrome Side Panel · YouTube & PDF</div>
+        <h1 data-i18n="hero_title">Less Watching.<br>More Meaning.</h1>
+        <p data-i18n="hero_desc">Turn hour-long YouTube lectures, podcasts, and 80 MB PDF documents into structured summaries, key insights, and clickable timestamps in one click.</p>
+        <div class="hero-cta">
+          <a href="./ai-notes-extension.zip" download class="btn btn-primary" data-i18n="btn_download">Download Chrome Extension (.ZIP)</a>
+          <a href="#pricing" class="btn btn-ghost" data-i18n="btn_pro">View Pro Plans</a>
+        </div>
+        <div class="sub-note" data-i18n="hero_note">Works in Chrome, Edge, Brave & Arc · 3 free summaries daily · No signup required</div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="demo-tabs">
+          <button class="demo-tab active" data-mode="summary" data-i18n="tab_sum">Summary</button>
+          <button class="demo-tab" data-mode="detailed" data-i18n="tab_det">Detailed</button>
+          <button class="demo-tab" data-mode="insights" data-i18n="tab_ins">Insights</button>
+        </div>
+        <div id="demoBox" class="demo-body"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="feat_title">Built for Deep Work</h2>
+      <p class="section-sub" data-i18n="feat_sub">Everything runs neatly inside your browser side panel without switching tabs.</p>
+      <div class="grid-3">
+        <div class="glass-panel feature-card">
+          <div style="font-size:22px">▶</div>
+          <h3 data-i18n="f1_t">1-Click YouTube Extraction</h3>
+          <p data-i18n="f1_d">Automatically pulls video transcripts and chapters, generating clean Markdown notes with clickable timecodes.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div style="font-size:22px">📄</div>
+          <h3 data-i18n="f2_t">Local PDF Parsing up to 80 MB</h3>
+          <p data-i18n="f2_d">Drag and drop research papers, books, or contracts. Text is extracted locally in your browser before summarization.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div style="font-size:22px">⚡</div>
+          <h3 data-i18n="f3_t">Instant Crypto Pro Activation</h3>
+          <p data-i18n="f3_d">Upgrade directly inside the extension via USDT (TRC20, TON, BEP20, Arbitrum, Polygon), TON, or LTC with instant TXID verification.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="glass-panel">
+        <h2 style="font-size:22px;margin-bottom:6px" data-i18n="inst_title">How to Install in 30 Seconds</h2>
+        <p style="color:var(--muted);font-size:14px" data-i18n="inst_sub">Install directly into Chrome, Brave, Edge, or Arc right now:</p>
+        <div class="steps-grid">
+          <div>
+            <div class="step-num">STEP 01</div>
+            <div data-i18n="s1">Download <b>ai-notes-extension.zip</b> using the button above and unzip it into a folder.</div>
+          </div>
+          <div>
+            <div class="step-num">STEP 02</div>
+            <div data-i18n="s2">Open <b>chrome://extensions</b> in your browser and enable <b>Developer mode</b> in the top-right corner.</div>
+          </div>
+          <div>
+            <div class="step-num">STEP 03</div>
+            <div data-i18n="s3">Click <b>Load unpacked</b>, select the unzipped folder, and pin <b>AI Notes</b> to your toolbar.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title" data-i18n="price_title">Simple, Transparent Pricing</h2>
+      <p class="section-sub" data-i18n="price_sub">Start free every day. Unlock unlimited summaries anytime inside the extension.</p>
+      <div class="grid-3">
+        <!-- 1. Free -->
+        <div class="glass-panel">
+          <div><span class="badge">Starter</span></div>
+          <h3>Free</h3>
+          <div class="price">$0 <span data-i18n="per_free">/ 3 per day</span></div>
+          <div class="plan-sub" data-i18n="sub_free">3 free generations daily</div>
+          <ul class="plan-list">
+            <li data-i18n="p1_1">3 AI summaries per day</li>
+            <li data-i18n="p1_2">YouTube & PDF support</li>
+            <li data-i18n="p1_3">Markdown copy & export</li>
+            <li data-i18n="p1_4">Local history storage</li>
+          </ul>
+          <a href="#install" class="btn btn-ghost" style="width:100%" data-i18n="btn_start">Get Started Free</a>
+        </div>
+
+        <!-- 2. Pro Monthly -->
+        <div class="glass-panel">
+          <div><span class="badge">Monthly</span></div>
+          <h3>Pro Monthly</h3>
+          <div class="price">$5 <span data-i18n="per_mo">/ month</span></div>
+          <div class="plan-sub" data-i18n="sub_mo">One-time payment · 31 days access</div>
+          <ul class="plan-list">
+            <li data-i18n="p2_1">Unlimited YouTube & PDF summaries</li>
+            <li data-i18n="p2_2">Long videos & large PDFs (up to 80 MB)</li>
+            <li data-i18n="p2_3">License key works across devices</li>
+            <li data-i18n="p2_4">Instant USDT / TON / LTC activation</li>
+          </ul>
+          <a href="#install" class="btn btn-primary" style="width:100%" data-i18n="btn_upgrade">Install & Upgrade in App</a>
+        </div>
+
+        <!-- 3. Lifetime -->
+        <div class="glass-panel">
+          <div><span class="badge" data-i18n="badge_best">Best Value</span></div>
+          <h3>Lifetime</h3>
+          <div class="price">$19 <span data-i18n="per_life">/ forever</span></div>
+          <div class="plan-sub" data-i18n="sub_life">One-time payment · lifetime access</div>
+          <ul class="plan-list">
+            <li data-i18n="p3_1">Everything in Pro forever</li>
+            <li data-i18n="p3_2">Pay once, no recurring bills</li>
+            <li data-i18n="p3_3">Personal lifetime license key</li>
+            <li data-i18n="p3_4">Instant USDT / TON / LTC activation</li>
+          </ul>
+          <a href="#install" class="btn btn-primary" style="width:100%" data-i18n="btn_lifetime">Get Lifetime Access</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 AI Notes. All rights reserved.</div>
+      <a href="#" data-i18n="privacy_link">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    const dict = {
+      en: {
+        nav_cta: "Install Extension",
+        badge: "Chrome Side Panel · YouTube & PDF",
+        hero_title: "Less Watching.<br>More Meaning.",
+        hero_desc: "Turn hour-long YouTube lectures, podcasts, and 80 MB PDF documents into structured summaries, key insights, and clickable timestamps in one click.",
+        btn_download: "Download Chrome Extension (.ZIP)",
+        btn_pro: "View Pro Plans",
+        hero_note: "Works in Chrome, Edge, Brave & Arc · 3 free summaries daily · No signup required",
+        tab_sum: "Summary", tab_det: "Detailed", tab_ins: "Insights",
+        feat_title: "Built for Deep Work",
+        feat_sub: "Everything runs neatly inside your browser side panel without switching tabs.",
+        f1_t: "1-Click YouTube Extraction",
+        f1_d: "Automatically pulls video transcripts and chapters, generating clean Markdown notes with clickable timecodes.",
+        f2_t: "Local PDF Parsing up to 80 MB",
+        f2_d: "Drag and drop research papers, books, or contracts. Text is extracted locally in your browser before summarization.",
+        f3_t: "Instant Crypto Pro Activation",
+        f3_d: "Upgrade directly inside the extension via USDT (TRC20, TON, BEP20, Arbitrum, Polygon), TON, or LTC with instant TXID verification.",
+        inst_title: "How to Install in 30 Seconds",
+        inst_sub: "Install directly into Chrome, Brave, Edge, or Arc right now:",
+        s1: "Download <b>ai-notes-extension.zip</b> using the button above and unzip it into a folder.",
+        s2: "Open <b>chrome://extensions</b> in your browser and enable <b>Developer mode</b> in the top-right corner.",
+        s3: "Click <b>Load unpacked</b>, select the unzipped folder, and pin <b>AI Notes</b> to your toolbar.",
+        price_title: "Simple, Transparent Pricing",
+        price_sub: "Start free every day. Unlock unlimited summaries anytime inside the extension.",
+        per_free: "/ 3 per day", sub_free: "3 free generations daily",
+        per_mo: "/ month", sub_mo: "One-time payment · 31 days access",
+        badge_best: "Best Value", per_life: "/ forever", sub_life: "One-time payment · lifetime access",
+        p1_1: "3 AI summaries per day", p1_2: "YouTube & PDF support", p1_3: "Markdown copy & export", p1_4: "Local history storage",
+        p2_1: "Unlimited YouTube & PDF summaries", p2_2: "Long videos & large PDFs (up to 80 MB)", p2_3: "License key works across devices", p2_4: "Instant USDT / TON / LTC activation",
+        p3_1: "Everything in Pro forever", p3_2: "Pay once, no recurring bills", p3_3: "Personal lifetime license key", p3_4: "Instant USDT / TON / LTC activation",
+        btn_start: "Get Started Free", btn_upgrade: "Install & Upgrade in App", btn_lifetime: "Get Lifetime Access",
+        privacy_link: "Privacy Policy"
+      },
+      ru: {
+        nav_cta: "Установить расширение",
+        badge: "Боковая панель Chrome · YouTube и PDF",
+        hero_title: "Меньше просмотра.<br>Больше смысла.",
+        hero_desc: "Превращайте часовые лекции на YouTube, подкасты и PDF-документы до 80 МБ в структурированные конспекты, тезисы и кликабельные таймкоды в один клик.",
+        btn_download: "Скачать расширение для Chrome (.ZIP)",
+        btn_pro: "Тарифы Pro",
+        hero_note: "Работает в Chrome, Edge, Brave и Яндекс Браузере · 3 конспекта в день бесплатно · Без регистрации",
+        tab_sum: "Краткая выжимка", tab_det: "Подробный", tab_ins: "Инсайты",
+        feat_title: "Создано для продуктивной работы",
+        feat_sub: "Всё работает прямо в боковой панели браузера без переключения вкладок.",
+        f1_t: "Парсинг YouTube в 1 клик",
+        f1_d: "Автоматически извлекает расшифровку видео и генерирует чистый Markdown-конспект с таймкодами.",
+        f2_t: "Локальный разбор PDF до 80 МБ",
+        f2_d: "Перетащите книгу, статью или договор — текст извлекается прямо в браузере за секунды.",
+        f3_t: "Мгновенная оплата Pro в крипте",
+        f3_d: "Оплата внутри расширения через USDT (TRC20, TON, BEP20, Arbitrum, Polygon), TON или LTC с автопроверкой TXID.",
+        inst_title: "Как установить за 30 секунд",
+        inst_sub: "Установите расширение в Chrome, Brave, Edge или Яндекс Браузер прямо сейчас:",
+        s1: "Скачайте архив <b>ai-notes-extension.zip</b> по кнопке выше и распакуйте его в любую папку.",
+        s2: "Откройте <b>chrome://extensions</b> в браузере и включите <b>Режим разработчика</b> в правом верхнем углу.",
+        s3: "Нажмите <b>Загрузить распакованное расширение</b>, выберите папку и закрепите <b>AI Notes</b> на панели.",
+        price_title: "Простые и честные тарифы",
+        price_sub: "Бесплатно — 3 генерации в день. Pro — длинные видео и большие документы без ограничений.",
+        per_free: "/ 3 раза в день", sub_free: "Бесплатно каждый день",
+        per_mo: "/ мес", sub_mo: "Одноразовая оплата · 31 день доступа",
+        badge_best: "Выгодно", per_life: "/ навсегда", sub_life: "Одноразовая оплата · доступ навсегда",
+        p1_1: "3 AI-конспекта каждый день", p1_2: "Поддержка YouTube и PDF", p1_3: "Копирование и скачивание в Markdown", p1_4: "Локальная история заметок",
+        p2_1: "Безлимитные конспекты YouTube и PDF", p2_2: "Длинные видео и PDF до 80 МБ", p2_3: "Лицензионный ключ для любых устройств", p2_4: "Мгновенная активация через USDT / TON / LTC",
+        p3_1: "Все функции Pro навсегда", p3_2: "Оплата один раз без подписок", p3_3: "Личный пожизненный ключ доступа", p3_4: "Мгновенная активация через USDT / TON / LTC",
+        btn_start: "Начать бесплатно", btn_upgrade: "Установить и перейти на Pro", btn_lifetime: "Купить доступ навсегда",
+        privacy_link: "Политика конфиденциальности"
+      }
+    };
+
+    const demos = {
+      en: {
+        summary: "Key Takeaways (00:00 – 18:42)\n\nCore Thesis: Focus on high-leverage tasks rather than passive content consumption.\n\n[04:15] Workflow: Extract key concepts first, then apply them within 24 hours.\n\n[12:30] Result: Cuts research time by 70% while retaining actionable facts.",
+        detailed: "Detailed Breakdown\n\nSection 1 [00:00]: Why linear video watching creates an illusion of productivity.\n\nSection 2 [06:40]: Structured note-taking framework using AI summarization.\n\nSection 3 [14:10]: Building a searchable personal knowledge base in Markdown.",
+        insights: "Actionable Insights\n\nIdea #1: Batch-process educational videos using structured summaries before watching full clips.\n\nIdea #2: Export key PDF chapters directly into project documentation."
+      },
+      ru: {
+        summary: "Главные тезисы (00:00 – 18:42)\n\nГлавная мысль: Фокус на применении идей вместо пассивного просмотра часов видео.\n\n[04:15] Алгоритм: Сначала выжимка ключевых фактов, затем внедрение в течение 24 часов.\n\n[12:30] Итог: Экономит до 70% времени на изучение лекций и документов.",
+        detailed: "Подробный разбор\n\nГлава 1 [00:00]: Почему линейный просмотр видео создаёт иллюзию продуктивности.\n\nГлава 2 [06:40]: Метод структурированных конспектов с помощью нейросети.\n\nГлава 3 [14:10]: Создание личной базы знаний в формате Markdown.",
+        insights: "Практические инсайты\n\nИнсайт №1: Сначала прогоняйте длинные ролики через краткую выжимку, чтобы отобрать нужное.\n\nИнсайт №2: Выгружайте тезисы из объёмных PDF-отчётов сразу в рабочие заметки."
+      }
+    };
+
+    let lang = "en", mode = "summary";
+
+    function render() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang][key]) el.innerHTML = dict[lang][key];
+      });
+      document.getElementById("demoBox").textContent = demos[lang][mode];
+    }
+
+    document.getElementById("langBtn").onclick = () => {
+      lang = lang === "en" ? "ru" : "en";
+      render();
+    };
+
+    document.querySelectorAll(".demo-tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".demo-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        render();
+      };
+    });
+
+    render();
+  </script>
+</body>
+</html>
